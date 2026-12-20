@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawn Rings — Valley Flight</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #10182b;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: #eaf2ff; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 38%, rgba(16,24,43,.12), rgba(8,12,24,.72) 78%);
+    z-index: 5; }
+  .hidden { display: none !important; }
+  .card { width: min(620px, 92vw); padding: 34px 40px 30px; border-radius: 18px; text-align: center;
+    background: linear-gradient(160deg, rgba(18,28,52,.92), rgba(10,16,34,.94));
+    border: 1px solid rgba(125,211,252,.35); box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08); }
+  .kicker { letter-spacing: .42em; font-size: 11px; color: #fbbf24; text-transform: uppercase; margin-bottom: 10px; }
+  h1 { font-size: 54px; line-height: 1.02; font-weight: 800; letter-spacing: .01em;
+    background: linear-gradient(92deg, #fff7e0, #fbbf24 45%, #38bdf8); -webkit-background-clip: text;
+    background-clip: text; color: transparent; }
+  .sub { margin: 12px auto 4px; color: #b9cbe8; font-size: 15px; line-height: 1.55; max-width: 500px; }
+  .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; margin: 20px auto 6px;
+    max-width: 500px; text-align: left; font-size: 13px; color: #c9d9f2; }
+  .keys b { color: #fff; background: rgba(56,189,248,.16); border: 1px solid rgba(125,211,252,.4);
+    border-radius: 5px; padding: 0 6px; font-family: ui-monospace, Consolas, monospace; font-weight: 600; }
+  .row { display: flex; gap: 12px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+  button { font: inherit; font-weight: 700; font-size: 15px; padding: 12px 26px; border-radius: 999px;
+    border: 1px solid rgba(251,191,36,.65); cursor: pointer; color: #1a1206;
+    background: linear-gradient(180deg, #fde68a, #f59e0b); box-shadow: 0 8px 24px rgba(245,158,11,.35); }
+  button:hover { filter: brightness(1.07); }
+  button.ghost { background: rgba(56,189,248,.12); color: #bae6fd; border-color: rgba(125,211,252,.5); box-shadow: none; }
+  .fine { margin-top: 16px; font-size: 12px; color: #7d90b5; }
+  #banner { position: fixed; top: 86px; left: 50%; transform: translateX(-50%); z-index: 4;
+    font-size: 26px; font-weight: 800; letter-spacing: .14em; color: #fff7e0; text-align: center;
+    text-shadow: 0 2px 18px rgba(0,0,0,.65), 0 0 42px rgba(251,191,36,.45); pointer-events: none;
+    opacity: 0; transition: opacity .25s; }
+  #banner small { display: block; font-size: 13px; letter-spacing: .3em; color: #bae6fd; margin-top: 4px; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="banner"></div>
+
+<div id="menu" class="overlay">
+  <div class="card">
+    <div class="kicker">Valley Flight Club</div>
+    <h1>DAWN RINGS</h1>
+    <p class="sub">Take off into the first light, thread twelve golden rings down the
+      river valley, then bring her home to the runway. Centre hits and speed build your combo.</p>
+    <div class="keys">
+      <span><b>Mouse</b> pitch &amp; bank</span><span><b>W</b>/<b>S</b> throttle</span>
+      <span><b>A</b>/<b>D</b> or <b>&larr;</b>/<b>&rarr;</b> roll</span><span><b>Shift</b> boost &nbsp;<b>Space</b> brake</span>
+      <span><b>C</b> cockpit / chase</span><span><b>P</b> pause &nbsp;<b>M</b> mute &nbsp;<b>R</b> restart</span>
+    </div>
+    <div class="row">
+      <button id="startRunway">Take off from runway</button>
+      <button id="startAir" class="ghost">Start airborne</button>
+    </div>
+    <p class="fine">Best score is kept on this device. Sound on for engine, wind and ring chimes.</p>
+  </div>
+</div>
+
+<div id="end" class="overlay hidden">
+  <div class="card">
+    <div class="kicker" id="endKicker">Flight complete</div>
+    <h1 id="endTitle">HOME SAFE</h1>
+    <p class="sub" id="endStats"></p>
+    <div class="row">
+      <button id="again">Fly again</button>
+      <button id="toMenu" class="ghost">Menu</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
